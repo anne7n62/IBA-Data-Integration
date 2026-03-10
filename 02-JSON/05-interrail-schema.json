@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "properties": {
+    "passagerType": {
+      "type": "string",
+      "enum": [
+        "barn",
+        "ung",
+        "voksen",
+        "senior"
+      ]
+    },
+    "alder": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "passagerType",
+    "alder"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "alder": {
+            "maximum": 13
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "passagerType": {
+            "const": "barn"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "alder": {
+            "minimum": 14,
+            "maximum": 26
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "passagerType": {
+            "const": "ung"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "alder": {
+            "minimum": 27,
+            "maximum": 64
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "passagerType": {
+            "const": "voksen"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "alder": {
+            "minimum": 65
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "passagerType": {
+            "const": "senior"
+          }
+        }
+      }
+    }
+  ]
+}
